@@ -146,6 +146,8 @@ VA 00458427  push 0x6A ; ShowMsg(106)   ; "DirectX is out of date"
 
 | 67 | 2026-11-30 16:42 | Behdad: clean copy (folder `Handkerchief`, not `HDKWIN`) **launches and plays fine** with the patched EXE + cnc-ddraw/GDI. Clean-install test complete | **PASS** |
 
+| 68 | 2026-11-30 | Published series repo **github.com/Behdad47/retro-pc-restorations** (public). Layout: root README (games table), docs/method.md, shared/, games/handkerchief/ (this project). Release zip `handkerchief-pack-v0.1.zip` (1,329,557 B, SHA-256 `44a7232b…d579`) tested as a player would (extract into a game folder with spaces, install, result = known-good EXE). Tag push refused by the session's git proxy, so the release + tag are created via the GitHub web UI | OK |
+
 ### Black-screen triage plan
 1. Test 2 (current): windowed + GDI + forced redraw.
 2. If still black: `renderer=opengl`, then `direct3d9`; try `fixchilds=0`/`3`, `hook_peekmessage=true`.
@@ -213,6 +215,6 @@ hdk-compat/
 1. ~~Confirm default + toggles~~ (done, steps 39–43). Save/load confirmed (step 45). Remaining: gamepad if available.
 1b. Optional: investigate the fullscreen menu-bar hit-testing (e.g. cnc-ddraw `maintas=false` stretch test, or report upstream to cnc-ddraw).
 2. ~~Auto-fullscreen installer step~~: not needed, the game always starts fullscreen (step 47).
-3. (ON HOLD per Behdad) Create the GitHub repo (only `README.md`, `LICENSE`, `.gitignore`, `HANDOFF.md`, `pack/`, `tools/`), tag v0.1, attach a `pack/` zip as a release asset.
+3. ~~GitHub repo~~: published (step 68). Release `handkerchief-v0.1` with the zip: created by Behdad in the web UI.
 4. Texture remaster: see the "Texture remaster" section (in progress).
 5. Nice-to-have: screenshots for the README; a pristine retail EXE to confirm the patch on a stock binary.
