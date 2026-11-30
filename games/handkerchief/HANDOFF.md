@@ -11,7 +11,7 @@ Living log for the Handkerchief (OPUS Corp / ASK, 2000; NA: Stealth Media Group 
 | File analysis | Done |
 | NT version check | Done (1-byte patch, already present in reference EXE) |
 | Registry mapping | Done (HKCU, no fix needed) |
-| Compatibility pack | v0.1 release candidate: NT fix + folder-name path fix + cnc-ddraw (GDI, Alt+Enter/F11) + DDrawCompat last resort; clean install verified |
+| Compatibility pack | **v0.1 released** (`handkerchief-v0.1.0`): NT fix + folder-name path fix + cnc-ddraw (GDI, Alt+Enter/F11) + DDrawCompat fallback |
 | Testing on real PC | Install ✔, windowed ✔, 1080p fullscreen ✔ (Tests 7 & 8), audio/controls ✔ |
 
 ## Reference copy
@@ -148,6 +148,8 @@ VA 00458427  push 0x6A ; ShowMsg(106)   ; "DirectX is out of date"
 
 | 68 | 2026-11-30 | Published series repo **github.com/Behdad47/retro-pc-restorations** (public). Layout: root README (games table), docs/method.md, shared/, games/handkerchief/ (this project). Release zip `handkerchief-pack-v0.1.zip` (1,329,557 B, SHA-256 `44a7232b…d579`) tested as a player would (extract into a game folder with spaces, install, result = known-good EXE). Tag push refused by the session's git proxy, so the release + tag are created via the GitHub web UI | OK |
 
+| 69 | 2026-11-30 | **Release published** by Behdad via web UI: tag `handkerchief-v0.1.0` (→ `main` @ 6e4f42f), title "Handkerchief - Compatibility Pack v0.1", asset `handkerchief-pack-v0.1.zip` 1,329,557 B (verified via API). Tag convention for the series: `<game>-vMAJOR.MINOR.PATCH`. **Project parked** at v0.1; Behdad moving on to other games | **DONE** |
+
 ### Black-screen triage plan
 1. Test 2 (current): windowed + GDI + forced redraw.
 2. If still black: `renderer=opengl`, then `direct3d9`; try `fixchilds=0`/`3`, `hook_peekmessage=true`.
@@ -211,10 +213,11 @@ hdk-compat/
 - Original long filename of `XSIVGA~1.AVI`.
 
 ## Next steps
+**Status: v0.1 released, project parked (2026-11-30).** Items below are for when Behdad returns.
 0. ~~Clean-install test~~: done (55–67). Only gap left: a real stock retail EXE (75 byte), which has only been tested on simulated copies.
 1. ~~Confirm default + toggles~~ (done, steps 39–43). Save/load confirmed (step 45). Remaining: gamepad if available.
 1b. Optional: investigate the fullscreen menu-bar hit-testing (e.g. cnc-ddraw `maintas=false` stretch test, or report upstream to cnc-ddraw).
 2. ~~Auto-fullscreen installer step~~: not needed, the game always starts fullscreen (step 47).
-3. ~~GitHub repo~~: published (step 68). Release `handkerchief-v0.1` with the zip: created by Behdad in the web UI.
+3. ~~GitHub repo + release~~: done (steps 68–69). Repo: github.com/Behdad47/retro-pc-restorations, release `handkerchief-v0.1.0`.
 4. Texture remaster: see the "Texture remaster" section (in progress).
 5. Nice-to-have: screenshots for the README; a pristine retail EXE to confirm the patch on a stock binary.
