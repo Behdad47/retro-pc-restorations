@@ -216,8 +216,8 @@ hdk-compat/
 **Status: v0.1 released, project parked (2026-11-30).** Items below are for when Behdad returns.
 0. ~~Clean-install test~~: done (55–67). Only gap left: a real stock retail EXE (75 byte), which has only been tested on simulated copies.
 1. ~~Confirm default + toggles~~ (done, steps 39–43). Save/load confirmed (step 45). Remaining: gamepad if available.
-1b. Optional: investigate the fullscreen menu-bar hit-testing (e.g. cnc-ddraw `maintas=false` stretch test, or report upstream to cnc-ddraw).
+1b. Fullscreen menu-bar hit-testing: Behdad has his own idea for this (to be discussed). Stretching to 16:9 was **rejected** by Behdad.
 2. ~~Auto-fullscreen installer step~~: not needed, the game always starts fullscreen (step 47).
 3. ~~GitHub repo + release~~: done (steps 68–69). Repo: github.com/Behdad47/retro-pc-restorations, release `handkerchief-v0.1.0`.
-4. Texture remaster: see the "Texture remaster" section (in progress).
+4. Texture remaster (Behdad deciding): generate locally on the player's machine, never ship textures. Options: (1) deterministic pixel-art scaler (xBRZ/ScaleFX), reproducible and hash-verifiable, as the default; (2) opt-in local AI upscale (realesrgan-ncnn-vulkan, weights fetched from upstream), not bit-reproducible; (3) hand fixes only as recipes/settings, not pixel diffs. Needs the HD-rendering wrapper (option B) to actually show in game. See the "Texture remaster" section.
 5. Nice-to-have: screenshots for the README; a pristine retail EXE to confirm the patch on a stock binary.
