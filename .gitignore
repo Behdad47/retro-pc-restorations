@@ -1,0 +1,28 @@
+# Never commit game data, anywhere in the repo
+*.exe
+*.EXE
+*.hdk
+*.HDK
+*.bmp
+*.BMP
+*.wav
+*.WAV
+*.avi
+*.AVI
+*.mid
+*.MID
+*.dat
+*.DAT
+*.iso
+*.bin
+*.cue
+Thumbs.db
+
+# Generated / local
+*.bak
+*.old
+*-compat.log
+_to_delete/
+__pycache__/
+*.pyc
+dist/
